@@ -1,0 +1,1 @@
+Замените в корне репозитория GitHub Pages файлы index.html, manifest.webmanifest, service-worker.js, icon-192.png и icon-512.png. Затем нажмите Commit changes. Откройте сайт в Chrome и обновите страницу. Если приложение показывает старую версию, закройте его и откройте сайт в Chrome; при необходимости очистите данные сайта.
