@@ -9,14 +9,14 @@
 <body>
 <header><h1>Мастерская крючка</h1><p>Проектируй узоры, рассчитывай изделия и собирай собственную библиотеку схем</p></header>
 <div class="wrap">
-<nav class="tabs"><button class="active" data-tab="editor">Узор</button><button data-tab="calculator">Расчёты</button><button data-tab="garment">Выкройка</button><button data-tab="photo">По фотографии</button><button data-tab="library">Мои схемы</button><button data-tab="materials">Пряжа и крючок</button><button data-tab="guide">Инструкция / PDF</button></nav>
+<nav class="tabs"><button class="active" data-tab="editor">Узор</button><button data-tab="calculator">Расчёты</button><button data-tab="garment">Выкройка</button><button data-tab="photo">По фотографии</button><button data-tab="fromPhoto">Изделие по фото</button><button data-tab="library">Мои схемы</button><button data-tab="materials">Пряжа и крючок</button><button data-tab="guide">Инструкция / PDF</button></nav>
 <section id="editor" class="tab"><div class="layout"><aside class="card"><h2>Конструктор</h2><div class="field"><label>Выбери элемент</label><div class="toolgrid" id="tools"></div></div><div class="field"><label>Ширина схемы, петель</label><input id="cols" type="number" min="4" max="40" value="16"></div><div class="field"><label>Количество рядов</label><input id="rows" type="number" min="2" max="40" value="12"></div><div class="toolbar"><button class="btn primary" id="build">Создать сетку</button><button class="btn" id="clear">Очистить</button></div><p class="hint">Нажимай на клетки, чтобы расставлять выбранные петли. Повторное нажатие очищает клетку.</p></aside><main class="card"><h2>Схема узора</h2><div class="toolbar"><button class="btn" id="flip">↕ Порядок рядов</button><button class="btn" id="textPattern">Описание по рядам</button><button class="btn primary" id="savePattern">Сохранить схему</button></div><div class="gridbox"><div id="grid" class="stitchgrid"></div></div><div class="stats"><div class="stat"><b id="sCols">16</b><span>петель в ширину</span></div><div class="stat"><b id="sRows">12</b><span>рядов</span></div><div class="stat"><b id="sFilled">0%</b><span>заполнено</span></div></div><h3>Текстовое описание</h3><div class="pattern" id="patternText">Нажми «Описание по рядам», чтобы сформировать текст.</div></main></div></section>
 <section id="calculator" class="tab hidden"><div class="card"><h2>Калькулятор плотности</h2><div class="two"><div><div class="field"><label>Петель в контрольном образце</label><input id="gSt" type="number" value="18" min="1"></div><div class="field"><label>Ширина образца, см</label><input id="gWidth" type="number" value="10" min="0.1" step="0.1"></div><div class="field"><label>Рядов в образце</label><input id="gRows" type="number" value="22" min="1"></div><div class="field"><label>Высота образца, см</label><input id="gHeight" type="number" value="10" min="0.1" step="0.1"></div><button class="btn primary" id="gCalc">Рассчитать</button></div><div><h3>Результат</h3><div class="stats"><div class="stat"><b id="stCm">1.8</b><span>петель/см</span></div><div class="stat"><b id="rowCm">2.2</b><span>рядов/см</span></div></div><div class="field"><label>Желаемая ширина, см</label><input id="wantW" type="number" value="50"></div><div class="field"><label>Желаемая высота, см</label><input id="wantH" type="number" value="60"></div><button class="btn" id="sizeCalc">Рассчитать петли и ряды</button><p id="sizeResult" class="notice">Для изделия потребуется примерно 90 петель и 132 ряда.</p></div></div></div></section>
 
 <section id="garment" class="tab hidden"><div class="card"><h2>Конструктор изделия</h2><p class="hint">Базовый расчёт прямого силуэта. Прибавки на свободу облегания можно задать отдельно.</p><div class="two"><div><div class="field"><label>Изделие</label><select id="kind"><option>Свитер</option><option>Кардиган</option><option>Жакет</option><option>Платье</option><option>Топ</option><option>Жилет</option><option>Пончо</option><option>Юбка</option><option>Шаль</option><option>Шарф</option><option>Шапка</option><option>Варежки</option><option>Носки</option><option>Плед</option><option>Сумка</option><option>Игрушка амигуруми</option><option>Салфетка</option><option>Другое изделие</option></select></div><div class="field"><label>Обхват груди, см</label><input id="bust" type="number" value="96"></div><div class="field"><label>Прибавка на свободу, см</label><input id="ease" type="number" value="12"></div><div class="field"><label>Длина изделия, см</label><input id="length" type="number" value="100"></div><div class="field"><label>Длина рукава, см</label><input id="sleeve" type="number" value="58"></div><div class="field"><label>Обхват верхней части руки, см</label><input id="upperArm" type="number" value="34"></div><div class="field"><label>Ширина спины, см</label><input id="backWidth" type="number" value="38"></div><div class="field"><label>Глубина проймы, см</label><input id="armhole" type="number" value="23"></div><div class="field"><label>Ширина планки, см</label><input id="band" type="number" value="5"></div><button class="btn primary" id="garmentCalc">Построить расчёт</button></div><div><h3>Ориентировочные детали</h3><div id="garmentResult" class="pattern">Введи мерки и нажми «Построить расчёт».</div><div class="notice">Расчёт ориентировочный: проверь плотность, форму проймы, горловины и посадку на макете перед вязанием.</div></div></div></div></section>
 <section id="photo" class="tab hidden"><div class="card">
 <h2>Распознавание петель по фотографии</h2>
-<p>Загрузи крупный снимок участка полотна. Анализ выполняется прямо в браузере: оцениваются повторяемость фактуры, контраст и направление рядов. Это помогает подготовить черновую схему, но не гарантирует точного определения типа каждой петли.</p>
+<p>Загрузи крупный снимок участка полотна. Анализ выполняется прямо в браузере: изображение делится на ячейки, для каждой оцениваются локальный контраст и текстура. Видимые ячейки переносятся в черновую сетку с выбранным тобой типом петли, сомнительные остаются пустыми. Это не нейросетевое распознавание вязальных петель.</p>
 <div class="field"><label>Фотография полотна (лучше строго сверху, без складок)</label><input id="photoFile" type="file" accept="image/*"></div>
 <img id="photoPreview" class="preview hidden" alt="Загруженное полотно">
 <div class="two">
@@ -25,11 +25,33 @@
 <div class="field"><label>Предполагаемый тип петель — подтверди по фото</label><select id="photoStitch"><option value="sc">Столбик без накида</option><option value="hdc">Полустолбик с накидом</option><option value="dc" selected>Столбик с накидом</option><option value="ch">Воздушная петля / ажур</option><option value="puff">Пышный столбик</option><option value="rel">Рельефный столбик</option><option value="unknown">Пока не знаю</option></select></div>
 <button class="btn primary" id="analyzePhoto">Проанализировать фактуру</button>
 </div>
-<div><h3>Результат анализа</h3><div id="photoAnalysis" class="pattern">Загрузи фотографию и нажми «Проанализировать фактуру».</div></div>
+<div><h3>Результат анализа</h3><div id="photoAnalysis" class="pattern">Загрузи фотографию и нажми «Проанализировать фактуру».</div><h3 style="margin-top:12px">Черновая карта участка</h3><div id="photoMap" class="blueprint hint">После анализа здесь появится карта визуально различимых ячеек.</div></div>
 </div>
 <canvas id="photoCanvas" class="hidden"></canvas>
 <div class="notice"><b>Ограничение точности:</b> по одному фото нельзя надёжно восстановить точную схему: петли могут перекрываться, скрываться ворсом, а изнанка и соединения не видны. Для точной реконструкции нужны макроснимки лицевой и изнаночной сторон, линейка для масштаба и контрольный образец. Результат ниже — черновик, который нужно проверить вручную.</div>
 <div class="toolbar"><button class="btn" id="makePhotoDraft" disabled>Создать черновую схему в редакторе</button><button class="btn" id="toEditor">Открыть редактор</button></div>
+</div></section>
+<section id="fromPhoto" class="tab hidden"><div class="card">
+<h2>Создание изделия по фотографии</h2>
+<p>Загрузи фотографию готовой вещи и заполни несколько параметров. Мастерская подготовит план реконструкции, список деталей и ориентировочные расчёты по контрольному образцу.</p>
+<div class="two"><div>
+<div class="field"><label>Фотография изделия целиком</label><input id="garmentPhoto" type="file" accept="image/*"></div><img id="garmentPhotoPreview" class="preview hidden" alt="Фото изделия">
+<div class="field"><label>Что вяжем?</label><select id="photoKind"><option>Свитер</option><option>Кардиган</option><option>Жакет</option><option>Платье</option><option>Топ</option><option>Жилет</option><option>Пончо</option><option>Юбка</option><option>Шаль</option><option>Шарф</option><option>Шапка</option><option>Варежки</option><option>Сумка</option><option>Плед</option><option>Другое изделие</option></select></div>
+<div class="field"><label>Конструкция</label><select id="photoBuild"><option>Отдельные детали: перед, спинка, рукава</option><option>Сверху вниз без швов</option><option>Снизу вверх по кругу</option><option>Из мотивов / отдельных элементов</option><option>Прямое полотно, затем сборка</option><option>Не знаю — помоги определить</option></select></div>
+<div class="field"><label>Основной узор / фактура</label><select id="photoTexture"><option>Столбики с накидом</option><option>Столбики без накида</option><option>Полустолбики с накидом</option><option>Ажурный узор</option><option>Рельефный узор</option><option>Мотивы / квадраты</option><option>Объёмная фактура / букле</option><option>Не могу определить</option></select></div>
+<div class="field"><label>Плотность: петель в 10 см (по образцу)</label><input id="photoGaugeSt" type="number" min="1" step="0.5" value="18"></div>
+<div class="field"><label>Рядов в 10 см</label><input id="photoGaugeRows" type="number" min="1" step="0.5" value="22"></div>
+</div><div>
+<h3>Размеры будущего изделия</h3>
+<div class="field"><label>Обхват груди / ширина по самой широкой части, см</label><input id="photoBust" type="number" min="1" value="100"></div>
+<div class="field"><label>Желаемая длина изделия, см</label><input id="photoLength" type="number" min="1" value="60"></div>
+<div class="field"><label>Длина рукава, см (если есть)</label><input id="photoSleeve" type="number" min="0" value="58"></div>
+<div class="field"><label>Прибавка на свободу, см</label><input id="photoEase" type="number" min="0" value="8"></div>
+<div class="field"><label>Что важно повторить по фото?</label><textarea id="photoDetails" rows="4" placeholder="Например: широкие рукава, V-образный вырез, укороченная длина, полосы..."></textarea></div>
+<button class="btn primary" id="generatePhotoPlan">Составить план вязания</button>
+</div></div>
+<h3>План реконструкции</h3><div id="photoPlan" class="pattern">Добавь фото, введи параметры и нажми «Составить план вязания».</div>
+<div class="notice"><b>Важно:</b> приложение не распознаёт конструкцию и петли нейросетью. Фото используется как визуальный ориентир, а расчёты строятся по введённым тобой меркам и плотности. Для точной копии нужны фото спереди, сзади и крупный снимок узора.</div>
 </div></section>
 <section id="materials" class="tab hidden"><div class="card"><h2>Паспорт проекта: пряжа и инструменты</h2><div class="two"><div><div class="field"><label>Название / производитель пряжи</label><input id="yarnName" placeholder="Например, шерсть с альпакой"></div><div class="field"><label>Состав</label><input id="yarnFiber" placeholder="50% шерсть, 50% акрил"></div><div class="field"><label>Метраж, м на 100 г</label><input id="yarnMeters" type="number" min="1" value="250"></div><div class="field"><label>Количество мотков</label><input id="yarnBalls" type="number" min="1" value="8"></div><div class="field"><label>Цвет / номер партии</label><input id="yarnColor" placeholder="Тёмно-синий, партия 04"></div></div><div><div class="field"><label>Номер крючка, мм</label><input id="hookSize" type="number" step="0.25" value="4"></div><div class="field"><label>Расход пряжи, г (оценка)</label><input id="yarnWeight" type="number" min="0" value="800"></div><div class="field"><label>Фактура полотна</label><select id="fabricType"><option>Плотное, тёплое</option><option>Средней плотности</option><option>Ажурное</option><option>Объёмное / букле</option><option>Эластичное</option></select></div><div class="field"><label>Заметки по образцу</label><textarea id="yarnNotes" rows="4" placeholder="Как ведёт себя пряжа после ВТО, насколько тянется..."></textarea></div></div></div><button class="btn primary" id="saveMaterials">Сохранить паспорт проекта</button><p id="materialsStatus" class="notice">Данные можно включить в печатную инструкцию.</p></div></section>
 <section id="guide" class="tab hidden"><div class="card"><h2>Инструкция проекта</h2><p class="hint">Собери текстовую инструкцию из текущей схемы, мерок и паспорта пряжи. Перед печатью проверь расчёты на контрольном образце.</p><div class="field"><label>Название изделия</label><input id="projectTitle" value="Моё вязаное изделие"></div><div class="field"><label>Конструкция и примечания</label><textarea id="projectNotes" rows="5" placeholder="Например: вязать поворотными рядами, планки выполнить резинкой..."></textarea></div><div class="toolbar"><button class="btn primary" id="makeGuide">Сформировать инструкцию</button><button class="btn" id="printGuide">Печать / сохранить как PDF</button></div><div id="guideOutput" class="pattern">Нажми «Сформировать инструкцию».</div></div></section>
@@ -40,61 +62,88 @@ const stitches=[['ch','○','Воздушная петля'],['sc','×','Сто�
 const $=id=>document.getElementById(id);function makeTools(){ $('tools').innerHTML=stitches.map(s=>`<button data-st="${s[0]}" class="${s[0]===selected?'selected':''}"><b>${s[1]}</b> ${s[2]}</button>`).join('');$('tools').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=b.dataset.st;makeTools()})}function build(){let c=Math.max(4,Math.min(40,+$('cols').value||16)),r=Math.max(2,Math.min(40,+$('rows').value||12));$('cols').value=c;$('rows').value=r;cells=Array.from({length:r},()=>Array(c).fill(''));draw()}function draw(){let r=cells.length,c=cells[0]?.length||0;let html='';for(let y=0;y<r;y++){let yy=reverse?y:r-1-y;for(let x=0;x<c;x++){let v=cells[yy][x],st=stitches.find(s=>s[0]===v);html+=`<button class="cell" data-y="${yy}" data-x="${x}" title="${st?st[2]:'Пусто'}">${st?st[1]:''}</button>`}}$('grid').style.gridTemplateColumns=`repeat(${c},34px)`;$('grid').innerHTML=html;$('grid').querySelectorAll('.cell').forEach(b=>b.onclick=()=>{let y=+b.dataset.y,x=+b.dataset.x;cells[y][x]=cells[y][x]===selected?'':selected;draw()});$('sCols').textContent=c;$('sRows').textContent=r;let n=cells.flat().filter(Boolean).length;$('sFilled').textContent=Math.round(n/(r*c)*100)+'%'}function describe(){let out=[];cells.forEach((row,i)=>{let vals=row.map(v=>stitches.find(s=>s[0]===v)?.[2]||'пропуск');let groups=[];for(let j=0;j<vals.length;){let k=j+1;while(k<vals.length&&vals[k]===vals[j])k++;groups.push(`${vals[j]} × ${k-j}`);j=k}out.push(`Ряд ${i+1}: ${groups.join(', ')}.`)});$('patternText').textContent=out.join('\n')}
 makeTools();build();document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));b.classList.add('active');$(b.dataset.tab).classList.remove('hidden');if(b.dataset.tab==='library')renderSaved()});$('build').onclick=build;$('clear').onclick=()=>{cells=cells.map(r=>r.map(()=>''));draw()};$('flip').onclick=()=>{reverse=!reverse;draw()};$('textPattern').onclick=describe;$('savePattern').onclick=()=>{let name=prompt('Название схемы:','Мой узор');if(!name)return;let arr=JSON.parse(localStorage.getItem('crochetPatterns')||'[]');arr.push({name,cells,created:new Date().toLocaleDateString('ru-RU')});localStorage.setItem('crochetPatterns',JSON.stringify(arr));alert('Схема сохранена в библиотеку.');};
 $('gCalc').onclick=()=>{let ps=+$('gSt').value/(+$('gWidth').value||1),rs=+$('gRows').value/(+$('gHeight').value||1);$('stCm').textContent=ps.toFixed(2);$('rowCm').textContent=rs.toFixed(2)};$('sizeCalc').onclick=()=>{let ps=+$('gSt').value/(+$('gWidth').value||1),rs=+$('gRows').value/(+$('gHeight').value||1);$('sizeResult').textContent=`Для размера ${$('wantW').value} × ${$('wantH').value} см потребуется примерно ${Math.round(ps*+$('wantW').value)} петель и ${Math.round(rs*+$('wantH').value)} рядов.`};$('garmentCalc').onclick=()=>{let ps=+$('gSt').value/(+$('gWidth').value||1),rs=+$('gRows').value/(+$('gHeight').value||1),w=(+$('bust').value+ +$('ease').value)/2,l=+$('length').value,sl=+$('sleeve').value;let back=Math.round(w*ps),front=Math.round(w/2*ps),body=Math.round(l*rs),sleeveRows=Math.round(sl*rs);$('garmentResult').textContent=`${$('kind').value}\n\nСпинка: ориентир ${back} п. по ширине × ${body} рядов по длине.\nКаждая полочка: ориентир ${front} п. × ${body} рядов.\nРукав: длина около ${sleeve} см, ориентир ${sleeveRows} рядов.\n\nОбщая ширина изделия с прибавкой: ${w*2} см.\n\nЭто базовая оценка для прямого силуэта. Уточни ширину деталей, проймы, окат, горловину, планки и застёжку по выбранной конструкции.`};
-// Локальный анализ фотографии: оценивает визуальную периодичность, а не распознаёт петли как обученная нейросеть.
-let photoDraft = null, photoImageReady = false;
+// Локальный анализ: измеряет локальную фактуру каждой ячейки. Это не нейросеть и не определение реального типа петли.
+let photoDraft = null, photoMetrics = null;
 $('photoFile').onchange = e => {
   const f=e.target.files && e.target.files[0]; if(!f) return;
   const url=URL.createObjectURL(f); $('photoPreview').src=url; $('photoPreview').classList.remove('hidden');
-  photoImageReady=false; photoDraft=null; $('makePhotoDraft').disabled=true;
-  $('photoAnalysis').textContent='Фото загружено. Нажми «Проанализировать фактуру».';
+  photoDraft=null; photoMetrics=null; $('makePhotoDraft').disabled=true;
+  $('photoAnalysis').textContent='Фото загружено. Укажи ширину и число рядов, затем запусти анализ.';
+  $('photoMap').textContent='Карта появится после анализа.';
 };
-function periodicityScore(data,w,h,dx,dy){
-  let sum=0,n=0;
-  for(let y=2;y<h-2-dy;y+=2) for(let x=2;x<w-2-dx;x+=2){
-    const a=(y*w+x)*4,b=((y+dy)*w+x+dx)*4;
-    const ga=(data[a]+data[a+1]+data[a+2])/3, gb=(data[b]+data[b+1]+data[b+2])/3;
-    sum+=Math.abs(ga-gb); n++;
+function cellFeatures(data,w,h,x0,y0,x1,y1){
+  let sum=0,sum2=0,edge=0,n=0,grad=0;
+  for(let y=y0+1;y<y1-1;y+=1) for(let x=x0+1;x<x1-1;x+=1){
+    const i=(y*w+x)*4, left=(y*w+x-1)*4, up=( (y-1)*w+x)*4;
+    const g=(data[i]+data[i+1]+data[i+2])/3, gl=(data[left]+data[left+1]+data[left+2])/3, gu=(data[up]+data[up+1]+data[up+2])/3;
+    sum+=g; sum2+=g*g; grad+=Math.abs(g-gl)+Math.abs(g-gu); n++;
   }
-  return n?sum/n:255;
+  const mean=n?sum/n:0, variance=n?Math.max(0,sum2/n-mean*mean):0;
+  return {mean,texture:Math.sqrt(variance),edge:n?grad/(2*n):0};
 }
 $('analyzePhoto').onclick=()=>{
-  if(!$('photoPreview').src || $('photoPreview').classList.contains('hidden')) { alert('Сначала загрузи фотографию.'); return; }
-  const img=$('photoPreview'), c=$('photoCanvas'), ctx=c.getContext('2d',{willReadFrequently:true});
-  const scale=Math.min(1,420/Math.max(img.naturalWidth,img.naturalHeight));
-  c.width=Math.max(40,Math.round(img.naturalWidth*scale)); c.height=Math.max(40,Math.round(img.naturalHeight*scale));
+  const img=$('photoPreview');
+  if(!img.src || img.classList.contains('hidden') || !img.naturalWidth){alert('Сначала загрузи фотографию.');return;}
+  const c=$('photoCanvas'),ctx=c.getContext('2d',{willReadFrequently:true});
+  const scale=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight));
+  c.width=Math.max(80,Math.round(img.naturalWidth*scale)); c.height=Math.max(80,Math.round(img.naturalHeight*scale));
   ctx.drawImage(img,0,0,c.width,c.height);
-  const w=c.width,h=c.height, d=ctx.getImageData(0,0,w,h).data;
-  const candidates=[];
-  for(let step=2;step<=18;step++){
-    candidates.push({step,score:periodicityScore(d,w,h,step,0),axis:'горизонталь'});
-    candidates.push({step,score:periodicityScore(d,w,h,0,step),axis:'вертикаль'});
-  }
-  candidates.sort((a,b)=>a.score-b.score);
-  const best=candidates.slice(0,4);
-  const contrast=periodicityScore(d,w,h,1,1);
+  const w=c.width,h=c.height,d=ctx.getImageData(0,0,w,h).data;
   const cols=Math.max(2,Math.min(40,Number($('photoCols').value)||12));
   const rows=Math.max(2,Math.min(40,Number($('photoRows').value)||8));
+  $('photoCols').value=cols;$('photoRows').value=rows;
   const chosen=$('photoStitch').value;
-  const stitchNames={sc:'столбик без накида',hdc:'полустолбик с накидом',dc:'столбик с накидом',ch:'воздушная петля / ажур',puff:'пышный столбик',rel:'рельефный столбик',unknown:'не определён'};
-  const periodic=best.some(x=>x.score<22);
+  const metrics=[], all=[];
+  for(let r=0;r<rows;r++) for(let col=0;col<cols;col++){
+    const x0=Math.floor(col*w/cols),x1=Math.max(x0+2,Math.floor((col+1)*w/cols));
+    const y0=Math.floor(r*h/rows),y1=Math.max(y0+2,Math.floor((r+1)*h/rows));
+    const f=cellFeatures(d,w,h,x0,y0,x1,y1);metrics.push(f);all.push(f.edge+f.texture*.35);
+  }
+  const sorted=all.slice().sort((a,b)=>a-b), median=sorted[Math.floor(sorted.length/2)]||0;
+  const threshold=Math.max(5,median*.48);
+  // Only cells with a sufficiently visible local signal inherit the user-confirmed stitch type.
+  // Weak/blurred/occluded cells stay blank for manual review instead of being fabricated.
+  photoDraft=Array.from({length:rows},(_,r)=>Array.from({length:cols},(_,col)=>{
+    const f=metrics[r*cols+col], signal=f.edge+f.texture*.35;
+    return chosen!=='unknown' && signal>=threshold ? chosen : '';
+  }));
+  photoMetrics=metrics;
+  const accepted=photoDraft.flat().filter(Boolean).length, total=rows*cols;
+  const map=photoDraft.map((row,r)=>row.map((v,col)=>{
+    const f=metrics[r*cols+col],signal=f.edge+f.texture*.35;
+    const level=signal>=threshold?'#dce8df':'#f1e7d8';
+    return `<span title="Ряд ${r+1}, петля ${col+1}; локальный сигнал ${signal.toFixed(1)}" style="display:inline-grid;place-items:center;width:22px;height:22px;margin:1px;border-radius:3px;background:${level};color:#173b62">${v?(stitches.find(s=>s[0]===v)?.[1]||'•'):'?'}</span>`;
+  }).join('')).join('<br>');
+  $('photoMap').innerHTML=`<div style="white-space:nowrap;overflow:auto;padding:4px">${map}</div><p class="hint">Зелёный — ячейка получила выбранный тип как рабочую гипотезу; бежевый «?» — недостаточно визуального сигнала. Это не подтверждение фактического типа петли.</p>`;
   $('photoAnalysis').textContent=
-    `Размер анализа: ${w} × ${h} пикс.\n`+
-    `Повторяемость фактуры: ${periodic?'заметная':'слабая или невыраженная'}.\n`+
-    `Самые выраженные интервалы: ${best.map(x=>`${x.axis} ${x.step}px (разница ${x.score.toFixed(1)})`).join('; ')}.\n`+
-    `Предполагаемая петля (выбрана пользователем): ${stitchNames[chosen]}.\n\n`+
-    `Черновая сетка: ${cols} петель × ${rows} рядов.\n`+
-    `Уверенность в типе петли: не оценивается — алгоритм не является обученной моделью распознавания вязальных символов.\n\n`+
-    `Следующий шаг: проверь тип петли на увеличенном участке и исправь клетки вручную в редакторе.`;
-  photoDraft=Array.from({length:rows},()=>Array(cols).fill(chosen==='unknown'?'':chosen));
-  photoImageReady=true; $('makePhotoDraft').disabled=false;
+    `Размер анализируемого изображения: ${w} × ${h} пикс.\n`+
+    `Размер карты: ${cols} петель × ${rows} рядов (${total} ячеек).\n`+
+    `Ячеек с достаточной видимостью: ${accepted} (${Math.round(accepted/total*100)}%).\n`+
+    `Предполагаемый тип для видимых ячеек: ${chosen==='unknown'?'не задан — все ячейки оставлены пустыми':(stitches.find(s=>s[0]===chosen)?.[2]||chosen)}.\n\n`+
+    `В редактор перенесётся карта с пустыми ячейками там, где фактура плохо различима.\n`+
+    `Важно: алгоритм измеряет контраст и локальную текстуру, а не распознаёт петли обученной моделью. Он не может доказать, что на фото именно столбик с накидом, воздушная петля или другой элемент. Проверь символы по увеличенному фото и исправь вручную.`;
+  $('makePhotoDraft').disabled=false;
 };
 $('makePhotoDraft').onclick=()=>{
-  if(!photoDraft) return;
-  cells=photoDraft.map(r=>r.slice()); $('rows').value=cells.length; $('cols').value=cells[0].length; draw();
+  if(!photoDraft)return;
+  cells=photoDraft.map(r=>r.slice());$('rows').value=cells.length;$('cols').value=cells[0].length;draw();
   document.querySelector('[data-tab="editor"]').click();
 };
 $('toEditor').onclick=()=>document.querySelector('[data-tab="editor"]').click();
 function renderSaved(){let a=JSON.parse(localStorage.getItem('crochetPatterns')||'[]');$('savedList').innerHTML=a.length?a.map((p,i)=>`<div class="toolbar" style="border-bottom:1px solid var(--line);padding:8px 0"><b>${p.name}</b><span class="hint">${p.created}</span><button class="btn" onclick="loadPattern(${i})">Открыть</button><button class="btn" onclick="deletePattern(${i})">Удалить</button></div>`).join(''):'Пока нет сохранённых схем.'}window.loadPattern=i=>{let a=JSON.parse(localStorage.getItem('crochetPatterns')||'[]');cells=a[i].cells;$('rows').value=cells.length;$('cols').value=cells[0].length;draw();document.querySelector('[data-tab="editor"]').click()};window.deletePattern=i=>{let a=JSON.parse(localStorage.getItem('crochetPatterns')||'[]');a.splice(i,1);localStorage.setItem('crochetPatterns',JSON.stringify(a));renderSaved()};$('exportAll').onclick=()=>download('crochet-library.json',localStorage.getItem('crochetPatterns')||'[]','application/json');$('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let incoming=JSON.parse(rd.result),old=JSON.parse(localStorage.getItem('crochetPatterns')||'[]');localStorage.setItem('crochetPatterns',JSON.stringify(old.concat(incoming)));renderSaved();alert('Импорт завершён')}catch{alert('Не удалось прочитать JSON-файл')}};rd.readAsText(f)};function download(n,c,t){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:t}));a.download=n;a.click();URL.revokeObjectURL(a.href)}
 $('saveMaterials').onclick=()=>{let m={name:$('yarnName').value,fiber:$('yarnFiber').value,meters:$('yarnMeters').value,balls:$('yarnBalls').value,color:$('yarnColor').value,hook:$('hookSize').value,weight:$('yarnWeight').value,fabric:$('fabricType').value,notes:$('yarnNotes').value};localStorage.setItem('crochetMaterials',JSON.stringify(m));$('materialsStatus').textContent='Паспорт проекта сохранён в этом браузере.'};function getMaterials(){try{return JSON.parse(localStorage.getItem('crochetMaterials')||'{}')}catch{return {}}}$('makeGuide').onclick=()=>{let m=getMaterials(),g=$('garmentResult').textContent||'Расчёт деталей пока не сформирован.',pattern=cells.length?cells.map((row,i)=>`Ряд ${i+1}: `+row.map(v=>stitches.find(t=>t[0]===v)?.[2]||'пропуск').join(', ')).join('\n'):'Схема пока не заполнена.';$('guideOutput').textContent=`${$('projectTitle').value}\n\nМАТЕРИАЛЫ\nПряжа: ${m.name||'не указана'}\nСостав: ${m.fiber||'не указан'}\nМетраж: ${m.meters||'—'} м / 100 г; мотков: ${m.balls||'—'}; цвет/партия: ${m.color||'—'}\nКрючок: ${m.hook||'—'} мм; ориентир расхода: ${m.weight||'—'} г\nФактура: ${m.fabric||'—'}\nЗаметки: ${m.notes||'—'}\n\nРАСЧЁТ ДЕТАЛЕЙ\n${g}\n\nСХЕМА\n${pattern}\n\nПРИМЕЧАНИЯ\n${$('projectNotes').value||'—'}\n\nВажно: перед началом работы свяжи и обработай контрольный образец. Сверь плотность, усадку и растяжимость. Анализ фотографии оценивает повторяемость фактуры и создаёт только черновую сетку; типы петель необходимо подтвердить вручную.`};$('printGuide').onclick=()=>{if($('guideOutput').textContent.includes('Нажми'))$('makeGuide').click();let w=window.open('','_blank');w.document.write(`<html lang="ru"><head><meta charset="utf-8"><title>Инструкция по вязанию</title><style>body{font:14px/1.55 Arial;padding:28px;white-space:pre-wrap}h1{font:24px Georgia}</style></head><body><h1>${$('projectTitle').value.replace(/[<>]/g,'')}</h1>${$('guideOutput').textContent.replace(/[<>]/g,'')}</body></html>`);w.document.close();w.focus();w.print()};
 let savedM=getMaterials();if(savedM.name){$('yarnName').value=savedM.name;$('yarnFiber').value=savedM.fiber||'';$('yarnMeters').value=savedM.meters||250;$('yarnBalls').value=savedM.balls||8;$('yarnColor').value=savedM.color||'';$('hookSize').value=savedM.hook||4;$('yarnWeight').value=savedM.weight||800;$('fabricType').value=savedM.fabric||'Плотное, тёплое';$('yarnNotes').value=savedM.notes||''};
+
+$('garmentPhoto').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=$('garmentPhotoPreview');im.src=URL.createObjectURL(f);im.classList.remove('hidden')};
+$('generatePhotoPlan').onclick=()=>{
+ const kind=$('photoKind').value, construction=$('photoBuild').value, texture=$('photoTexture').value;
+ const bust=+$('photoBust').value, len=+$('photoLength').value, sleeve=+$('photoSleeve').value, ease=+$('photoEase').value;
+ const gs=+$('photoGaugeSt').value, gr=+$('photoGaugeRows').value;
+ if(!bust||!len||!gs||!gr){alert('Заполни мерки и плотность числами больше нуля.');return}
+ const width=bust+ease, stitches=Math.round(width*gs/10), rows=Math.round(len*gr/10), half=Math.round(stitches/2), sleeveRows=sleeve?Math.round(sleeve*gr/10):0;
+ let pieces='';
+ if(['Свитер','Кардиган','Жакет','Жилет','Платье','Топ'].includes(kind)) pieces=`• Спинка: ориентировочно ${half} петель по ширине; длина ${rows} рядов.\n• Перед: ориентировочно ${half} петель; отдельно сформировать горловину по выбранной форме.\n${sleeve?`• Рукава: длина около ${sleeveRows} рядов; ширину рассчитать по обхвату руки и плотности.`:'• Рукава отсутствуют или их длина не задана.'}`;
+ else pieces=`• Основное полотно: ориентир ${stitches} петель × ${rows} рядов.\n• Форму и дополнительные детали уточнить по фотографии и меркам.`;
+ $('photoPlan').textContent=`ЧЕРНОВОЙ ПРОЕКТ: ${kind.toUpperCase()}\n\nКонструкция: ${construction}.\nФактура: ${texture}.\n\nРАСЧЁТ ПО ПЛОТНОСТИ\nШирина с прибавкой: ${width} см.\nПлотность: ${gs} п. и ${gr} р. на 10 см.\nОриентир для ширины: ${stitches} петель.\nОриентир для длины: ${rows} рядов.\n\nДЕТАЛИ\n${pieces}\n\nОСОБЕННОСТИ ПО ФОТО\n${$('photoDetails').value.trim()||'Добавь описание выреза, рукавов, отделки, полос и других особенностей.'}\n\nПОРЯДОК РАБОТЫ\n1. Свяжи контрольный образец выбранным узором, проведи ВТО и измерь плотность.\n2. Сверь пропорции изделия с фотографией; уточни форму горловины, пройм и низа.\n3. Пересчитай петли по фактической плотности образца.\n4. Свяжи детали или изделие выбранным способом, выполни примерку.\n5. Соедини детали и обработай края.\n\nЭто ориентировочная основа, а не автоматически восстановленная точная схема.`;
+};
 </script></body></html>
